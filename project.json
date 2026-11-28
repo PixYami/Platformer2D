@@ -1,10 +1,10 @@
 {
   "id": "platform2d",
-  "title": "Platform2D",
-  "version": "0.1.0",
+  "title": "Platformer2D",
+  "version": "1.0.0",
   "mainScene": "scenes/main.scene.json",
-  "author": "",
-  "description": "",
+  "author": "Александр Каурцев",
+  "description": "Простой платформер",
   "display": {
     "width": 1280,
     "height": 720,

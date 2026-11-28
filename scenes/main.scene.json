@@ -102,12 +102,12 @@
       "connections": [],
       "nodeLayout": {
         "transform": {
-          "x": 578,
-          "y": 164
+          "x": 681,
+          "y": 161
         },
         "camera2d": {
-          "x": 811,
-          "y": 164
+          "x": 914,
+          "y": 161
         }
       }
     },
