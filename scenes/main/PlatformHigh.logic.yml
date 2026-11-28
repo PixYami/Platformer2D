@@ -1,0 +1,57 @@
+object: "PlatformHigh"
+id: "obj_plat_2"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 2
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 680
+      y: 320
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 180
+      height: 22
+      color: "#475569"
+      visible: true
+    collider2d:
+      shape: "box"
+      width: 180
+      height: 22
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "platform"
+      filterTag: ""
+      isTrigger: false
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+    shadow2d:
+      enabled: true
+      lengthScale: 1
+      pivotOffsetY: 0
+      fallbackAngle: 135
+      fallbackLength: 0.65
+  wires: []
+
+custom: []

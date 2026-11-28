@@ -1,0 +1,31 @@
+object: "MainCamera"
+id: "obj_cam"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 100
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 200
+      y: 460
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    camera2d:
+      active: true
+      zoom: 1.15
+      followTarget: "Player"
+      smoothEnabled: true
+      smoothSpeed: 7
+      deadzoneX: 60
+      deadzoneY: 40
+      offsetX: 0
+      offsetY: -40
+  wires: []
+
+custom: []

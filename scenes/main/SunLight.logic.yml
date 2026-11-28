@@ -1,0 +1,31 @@
+object: "SunLight"
+id: "obj_sun"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 0
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 640
+      y: 80
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    light2d:
+      enabled: true
+      kind: "sun"
+      color: "#e0e7ff"
+      intensity: 0.9
+      radius: 1000
+      height: 140
+      direction: 85
+      coneAngle: 90
+      castShadows: true
+  wires: []
+
+custom: []

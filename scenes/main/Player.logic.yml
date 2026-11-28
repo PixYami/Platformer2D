@@ -1,0 +1,102 @@
+object: "Player"
+id: "player_1"
+
+init:
+  vars:
+    vy: 0
+    gravity: 1350
+    jumpForce: -560
+    grounded: false
+    prevY: 460
+    coins: 0
+    hp: 3
+  call: []
+
+generated:
+  layer: "default"
+  z: 10
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 160
+      y: 460
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 32
+      height: 48
+      color: "#38bdf8"
+      visible: true
+    collider2d:
+      shape: "box"
+      width: 30
+      height: 46
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "player"
+      filterTag: ""
+      isTrigger: false
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+    shadow2d:
+      enabled: true
+      lengthScale: 0.8
+      pivotOffsetY: 22
+      fallbackAngle: 135
+      fallbackLength: 0.5
+    keyboard:
+      enabled: true
+      speed: 240
+    sceneEvents:
+      enabled: true
+    variables:
+      entries:
+        vy: 0
+        gravity: 1350
+        jumpForce: -560
+        grounded: false
+        prevY: 460
+        coins: 0
+        hp: 3
+    light2d:
+      enabled: true
+      kind: "point"
+      color: "#38bdf8"
+      intensity: 0.75
+      radius: 190
+      height: 50
+      direction: 90
+      coneAngle: 65
+      castShadows: false
+    raycast2d:
+      enabled: true
+      angleDeg: 90
+      useObjectRotation: false
+      maxDistance: 27
+      offsetX: 0
+      offsetY: 0
+      filterTag: ""
+      includeTriggers: false
+      continuous: true
+  wires:
+    - on: keyboard.left
+      do: transform.moveX
+    - on: keyboard.right
+      do: transform.moveX
+
+custom: []

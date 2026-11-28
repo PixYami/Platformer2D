@@ -1,0 +1,61 @@
+object: "Coin_3"
+id: "obj_coin_3"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 5
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 1180
+      y: 200
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 18
+      height: 18
+      color: "#facc15"
+      visible: true
+    collider2d:
+      shape: "circle"
+      width: 18
+      height: 18
+      radius: 10
+      offsetX: 0
+      offsetY: 0
+      tag: "coin"
+      filterTag: "player"
+      isTrigger: true
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+    light2d:
+      enabled: true
+      kind: "point"
+      color: "#facc15"
+      intensity: 0.7
+      radius: 90
+      height: 30
+      direction: 90
+      coneAngle: 65
+      castShadows: false
+  wires: []
+
+custom: []

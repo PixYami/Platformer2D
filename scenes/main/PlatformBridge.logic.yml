@@ -1,0 +1,51 @@
+object: "PlatformBridge"
+id: "obj_plat_3"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 2
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 920
+      y: 470
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 120
+      height: 22
+      color: "#64748b"
+      visible: true
+    collider2d:
+      shape: "box"
+      width: 120
+      height: 22
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "platform"
+      filterTag: ""
+      isTrigger: false
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+  wires: []
+
+custom: []

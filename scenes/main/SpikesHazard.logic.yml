@@ -1,0 +1,61 @@
+object: "SpikesHazard"
+id: "obj_spikes"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 4
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 620
+      y: 526
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 72
+      height: 20
+      color: "#ef4444"
+      visible: true
+    collider2d:
+      shape: "box"
+      width: 68
+      height: 18
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "hazard"
+      filterTag: "player"
+      isTrigger: true
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+    light2d:
+      enabled: true
+      kind: "point"
+      color: "#ef4444"
+      intensity: 0.8
+      radius: 110
+      height: 24
+      direction: 90
+      coneAngle: 65
+      castShadows: false
+  wires: []
+
+custom: []

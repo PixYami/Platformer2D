@@ -1,0 +1,1220 @@
+{
+  "id": "main",
+  "name": "Main Scene",
+  "title": "Main Scene",
+  "description": "",
+  "backgroundColor": "#262631",
+  "ambientColor": "#ff0000",
+  "ambientIntensity": 0.12,
+  "gravityX": 0,
+  "gravityY": 0,
+  "bounds": {
+    "enabled": false,
+    "minX": -1024,
+    "minY": -1024,
+    "maxX": 1024,
+    "maxY": 1024,
+    "clampCamera": true,
+    "clampObjects": true
+  },
+  "tags": "level",
+  "kind": "scene",
+  "layers": [
+    {
+      "id": "default",
+      "name": "Default",
+      "order": 0,
+      "visible": true,
+      "locked": false,
+      "parallaxX": 1,
+      "parallaxY": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_sun",
+      "name": "SunLight",
+      "layer": {
+        "layerId": "default",
+        "z": 0
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 640,
+          "y": 80,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "light2d": {
+          "enabled": true,
+          "kind": "sun",
+          "color": "#e0e7ff",
+          "intensity": 0.9,
+          "radius": 1000,
+          "height": 140,
+          "direction": 85,
+          "coneAngle": 90,
+          "castShadows": true
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 64,
+          "y": 164
+        },
+        "light2d": {
+          "x": 297,
+          "y": 164
+        }
+      }
+    },
+    {
+      "id": "obj_cam",
+      "name": "MainCamera",
+      "layer": {
+        "layerId": "default",
+        "z": 100
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 200,
+          "y": 460,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "camera2d": {
+          "active": true,
+          "zoom": 1.15,
+          "followTarget": "Player",
+          "smoothEnabled": true,
+          "smoothSpeed": 7,
+          "deadzoneX": 60,
+          "deadzoneY": 40,
+          "offsetX": 0,
+          "offsetY": -40
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 578,
+          "y": 164
+        },
+        "camera2d": {
+          "x": 811,
+          "y": 164
+        }
+      }
+    },
+    {
+      "id": "player_1",
+      "name": "Player",
+      "layer": {
+        "layerId": "default",
+        "z": 10
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 160,
+          "y": 460,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 32,
+          "height": 48,
+          "color": "#38bdf8",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 30,
+          "height": 46,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "player",
+          "filterTag": "",
+          "isTrigger": false,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "shadow2d": {
+          "enabled": true,
+          "lengthScale": 0.8,
+          "pivotOffsetY": 22,
+          "fallbackAngle": 135,
+          "fallbackLength": 0.5
+        },
+        "keyboard": {
+          "enabled": true,
+          "speed": 240
+        },
+        "sceneEvents": {
+          "enabled": true
+        },
+        "variables": {
+          "entries": {
+            "vy": 0,
+            "gravity": 1350,
+            "jumpForce": -560,
+            "grounded": false,
+            "prevY": 460,
+            "coins": 0,
+            "hp": 3
+          }
+        },
+        "light2d": {
+          "enabled": true,
+          "kind": "point",
+          "color": "#38bdf8",
+          "intensity": 0.75,
+          "radius": 190,
+          "height": 50,
+          "direction": 90,
+          "coneAngle": 65,
+          "castShadows": false
+        },
+        "raycast2d": {
+          "enabled": true,
+          "angleDeg": 90,
+          "useObjectRotation": false,
+          "maxDistance": 27,
+          "offsetX": 0,
+          "offsetY": 0,
+          "filterTag": "",
+          "includeTriggers": false,
+          "continuous": true
+        }
+      },
+      "connections": [
+        {
+          "id": "conn_9316_0",
+          "from": "keyboard.left",
+          "to": "transform.moveX"
+        },
+        {
+          "id": "conn_9316_1",
+          "from": "keyboard.right",
+          "to": "transform.moveX"
+        }
+      ],
+      "nodeLayout": {
+        "transform": {
+          "x": 3766,
+          "y": 1032
+        },
+        "sprite": {
+          "x": 3313,
+          "y": 340
+        },
+        "collider2d": {
+          "x": 3080,
+          "y": 531
+        },
+        "shadow2d": {
+          "x": 3313,
+          "y": 439
+        },
+        "keyboard": {
+          "x": 3409,
+          "y": 922
+        },
+        "sceneEvents": {
+          "x": 3313,
+          "y": 515
+        },
+        "variables": {
+          "x": 2733,
+          "y": 359
+        },
+        "light2d": {
+          "x": 3313,
+          "y": 683
+        },
+        "raycast2d": {
+          "x": 2822,
+          "y": 1003
+        }
+      }
+    },
+    {
+      "id": "obj_ground_1",
+      "name": "GroundFloor",
+      "layer": {
+        "layerId": "default",
+        "z": 1
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 420,
+          "y": 560,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 840,
+          "height": 48,
+          "color": "#334155",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 840,
+          "height": 48,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "ground",
+          "filterTag": "",
+          "isTrigger": false,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "shadow2d": {
+          "enabled": true,
+          "lengthScale": 1,
+          "pivotOffsetY": 0,
+          "fallbackAngle": 135,
+          "fallbackLength": 0.65
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 27,
+          "y": 669
+        },
+        "sprite": {
+          "x": 260,
+          "y": 669
+        },
+        "collider2d": {
+          "x": 27,
+          "y": 860
+        },
+        "shadow2d": {
+          "x": 260,
+          "y": 768
+        }
+      }
+    },
+    {
+      "id": "obj_ground_2",
+      "name": "GroundSecond",
+      "layer": {
+        "layerId": "default",
+        "z": 1
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 1380,
+          "y": 560,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 760,
+          "height": 48,
+          "color": "#334155",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 760,
+          "height": 48,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "ground",
+          "filterTag": "",
+          "isTrigger": false,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 64,
+          "y": 1334
+        },
+        "sprite": {
+          "x": 297,
+          "y": 1334
+        },
+        "collider2d": {
+          "x": 64,
+          "y": 1525
+        }
+      }
+    },
+    {
+      "id": "obj_plat_1",
+      "name": "PlatformLow",
+      "layer": {
+        "layerId": "default",
+        "z": 2
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 420,
+          "y": 430,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 160,
+          "height": 22,
+          "color": "#475569",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 160,
+          "height": 22,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "platform",
+          "filterTag": "",
+          "isTrigger": false,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "shadow2d": {
+          "enabled": true,
+          "lengthScale": 1,
+          "pivotOffsetY": 0,
+          "fallbackAngle": 135,
+          "fallbackLength": 0.65
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 578,
+          "y": 1334
+        },
+        "sprite": {
+          "x": 811,
+          "y": 1334
+        },
+        "collider2d": {
+          "x": 578,
+          "y": 1525
+        },
+        "shadow2d": {
+          "x": 811,
+          "y": 1433
+        }
+      }
+    },
+    {
+      "id": "obj_plat_2",
+      "name": "PlatformHigh",
+      "layer": {
+        "layerId": "default",
+        "z": 2
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 680,
+          "y": 320,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 180,
+          "height": 22,
+          "color": "#475569",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 180,
+          "height": 22,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "platform",
+          "filterTag": "",
+          "isTrigger": false,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "shadow2d": {
+          "enabled": true,
+          "lengthScale": 1,
+          "pivotOffsetY": 0,
+          "fallbackAngle": 135,
+          "fallbackLength": 0.65
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 64,
+          "y": 1774
+        },
+        "sprite": {
+          "x": 297,
+          "y": 1774
+        },
+        "collider2d": {
+          "x": 64,
+          "y": 1965
+        },
+        "shadow2d": {
+          "x": 297,
+          "y": 1873
+        }
+      }
+    },
+    {
+      "id": "obj_plat_3",
+      "name": "PlatformBridge",
+      "layer": {
+        "layerId": "default",
+        "z": 2
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 920,
+          "y": 470,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 120,
+          "height": 22,
+          "color": "#64748b",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 120,
+          "height": 22,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "platform",
+          "filterTag": "",
+          "isTrigger": false,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 578,
+          "y": 1774
+        },
+        "sprite": {
+          "x": 811,
+          "y": 1774
+        },
+        "collider2d": {
+          "x": 578,
+          "y": 1965
+        }
+      }
+    },
+    {
+      "id": "obj_plat_moving",
+      "name": "MovingPlatform",
+      "layer": {
+        "layerId": "default",
+        "z": 2
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 1180,
+          "y": 380,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 140,
+          "height": 20,
+          "color": "#0ea5e9",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 140,
+          "height": 20,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "platform",
+          "filterTag": "",
+          "isTrigger": false,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "tween": {
+          "enabled": true,
+          "targetPath": "self.transform.y",
+          "useCurrentAsFrom": true,
+          "fromValue": 380,
+          "toValue": 240,
+          "durationSec": 2.2,
+          "ease": "easeInOut",
+          "autoPlay": true,
+          "loop": true,
+          "pingPong": true
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 64,
+          "y": 2214
+        },
+        "sprite": {
+          "x": 297,
+          "y": 2214
+        },
+        "collider2d": {
+          "x": 64,
+          "y": 2405
+        },
+        "tween": {
+          "x": 297,
+          "y": 2313
+        }
+      }
+    },
+    {
+      "id": "obj_coin_1",
+      "name": "Coin_1",
+      "layer": {
+        "layerId": "default",
+        "z": 5
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 420,
+          "y": 390,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 18,
+          "height": 18,
+          "color": "#facc15",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "circle",
+          "width": 18,
+          "height": 18,
+          "radius": 10,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "coin",
+          "filterTag": "player",
+          "isTrigger": true,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "light2d": {
+          "enabled": true,
+          "kind": "point",
+          "color": "#facc15",
+          "intensity": 0.7,
+          "radius": 90,
+          "height": 30,
+          "direction": 90,
+          "coneAngle": 65,
+          "castShadows": false
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 578,
+          "y": 2214
+        },
+        "sprite": {
+          "x": 811,
+          "y": 2214
+        },
+        "collider2d": {
+          "x": 578,
+          "y": 2405
+        },
+        "light2d": {
+          "x": 811,
+          "y": 2313
+        }
+      }
+    },
+    {
+      "id": "obj_coin_2",
+      "name": "Coin_2",
+      "layer": {
+        "layerId": "default",
+        "z": 5
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 680,
+          "y": 280,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 18,
+          "height": 18,
+          "color": "#facc15",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "circle",
+          "width": 18,
+          "height": 18,
+          "radius": 10,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "coin",
+          "filterTag": "player",
+          "isTrigger": true,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "light2d": {
+          "enabled": true,
+          "kind": "point",
+          "color": "#facc15",
+          "intensity": 0.7,
+          "radius": 90,
+          "height": 30,
+          "direction": 90,
+          "coneAngle": 65,
+          "castShadows": false
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 2676,
+          "y": 2360
+        },
+        "sprite": {
+          "x": 2909,
+          "y": 2360
+        },
+        "collider2d": {
+          "x": 2676,
+          "y": 2551
+        },
+        "light2d": {
+          "x": 2909,
+          "y": 2459
+        }
+      }
+    },
+    {
+      "id": "obj_coin_3",
+      "name": "Coin_3",
+      "layer": {
+        "layerId": "default",
+        "z": 5
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 1180,
+          "y": 200,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 18,
+          "height": 18,
+          "color": "#facc15",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "circle",
+          "width": 18,
+          "height": 18,
+          "radius": 10,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "coin",
+          "filterTag": "player",
+          "isTrigger": true,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "light2d": {
+          "enabled": true,
+          "kind": "point",
+          "color": "#facc15",
+          "intensity": 0.7,
+          "radius": 90,
+          "height": 30,
+          "direction": 90,
+          "coneAngle": 65,
+          "castShadows": false
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 2984,
+          "y": 1533
+        },
+        "sprite": {
+          "x": 3217,
+          "y": 1533
+        },
+        "collider2d": {
+          "x": 2984,
+          "y": 1724
+        },
+        "light2d": {
+          "x": 3217,
+          "y": 1632
+        }
+      }
+    },
+    {
+      "id": "obj_spikes",
+      "name": "SpikesHazard",
+      "layer": {
+        "layerId": "default",
+        "z": 4
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 620,
+          "y": 526,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 72,
+          "height": 20,
+          "color": "#ef4444",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 68,
+          "height": 18,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "hazard",
+          "filterTag": "player",
+          "isTrigger": true,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "light2d": {
+          "enabled": true,
+          "kind": "point",
+          "color": "#ef4444",
+          "intensity": 0.8,
+          "radius": 110,
+          "height": 24,
+          "direction": 90,
+          "coneAngle": 65,
+          "castShadows": false
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 1323,
+          "y": 2563
+        },
+        "sprite": {
+          "x": 1556,
+          "y": 2563
+        },
+        "collider2d": {
+          "x": 1323,
+          "y": 2754
+        },
+        "light2d": {
+          "x": 1556,
+          "y": 2662
+        }
+      }
+    },
+    {
+      "id": "obj_goal",
+      "name": "FinishPortal",
+      "layer": {
+        "layerId": "default",
+        "z": 4
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 1660,
+          "y": 496,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "sprite": {
+          "image": "",
+          "width": 44,
+          "height": 80,
+          "color": "#10b981",
+          "visible": true
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 40,
+          "height": 76,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "goal",
+          "filterTag": "player",
+          "isTrigger": true,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        },
+        "light2d": {
+          "enabled": true,
+          "kind": "point",
+          "color": "#10b981",
+          "intensity": 1.1,
+          "radius": 220,
+          "height": 45,
+          "direction": 90,
+          "coneAngle": 65,
+          "castShadows": false
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 1849,
+          "y": 2849
+        },
+        "sprite": {
+          "x": 2082,
+          "y": 2849
+        },
+        "collider2d": {
+          "x": 1849,
+          "y": 3040
+        },
+        "light2d": {
+          "x": 2082,
+          "y": 2948
+        }
+      }
+    },
+    {
+      "id": "obj_pit",
+      "name": "DeathPit",
+      "layer": {
+        "layerId": "default",
+        "z": 0
+      },
+      "anchor": "top-left",
+      "modules": {
+        "transform": {
+          "x": 900,
+          "y": 820,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "collider2d": {
+          "shape": "box",
+          "width": 3200,
+          "height": 60,
+          "radius": 24,
+          "offsetX": 0,
+          "offsetY": 0,
+          "tag": "pit",
+          "filterTag": "player",
+          "isTrigger": true,
+          "enabled": true,
+          "points": [
+            {
+              "x": -24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": -24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": -24,
+              "y": 24
+            }
+          ]
+        }
+      },
+      "connections": [],
+      "nodeLayout": {
+        "transform": {
+          "x": 2558,
+          "y": 1829
+        },
+        "collider2d": {
+          "x": 2145,
+          "y": 2030
+        }
+      }
+    }
+  ]
+}

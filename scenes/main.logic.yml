@@ -1,0 +1,110 @@
+generated:
+  scene:
+    title: "Main Scene"
+    kind: "scene"
+    ambientColor: "#ff0000"
+    ambientIntensity: 0.12
+    gravityX: 0
+    gravityY: 0
+
+custom:
+  - object: Player
+    id: rule_init
+    on: sceneEvents.onStart
+    set: global.score = 0
+    set: global.status = "Собери монеты и дойди до портала!"
+    set: self.vars.prevY = self.transform.y
+    set: self.vars.vy = 0
+
+  - object: Player
+    id: rule_ground_hit
+    on: raycast2d.onHit
+    if: self.vars.vy >= 0
+    set: self.vars.grounded = true
+    set: self.vars.vy = 0
+
+  - object: Player
+    id: rule_ground_miss
+    on: raycast2d.onMiss
+    set: self.vars.grounded = false
+
+  - object: Player
+    id: rule_jump_space
+    on: keyboard.space
+    if: self.vars.grounded == true
+    set: self.vars.vy = self.vars.jumpForce
+    set: self.vars.grounded = false
+    sub: self.transform.y -= 6
+
+  - object: Player
+    id: rule_jump_up
+    on: keyboard.up
+    if: self.vars.grounded == true
+    set: self.vars.vy = self.vars.jumpForce
+    set: self.vars.grounded = false
+    sub: self.transform.y -= 6
+
+  - object: Player
+    id: rule_ceiling_bonk
+    on: sceneEvents.onTick
+    if: self.vars.vy < 0 && abs(self.transform.y - self.vars.prevY) < 0.05
+    set: self.vars.vy = 0
+
+  - object: Player
+    id: rule_gravity_step
+    on: sceneEvents.onTick
+    set: self.vars.prevY = self.transform.y
+    set: self.vars.vy = min(850, self.vars.vy + self.vars.gravity * event.payload)
+    set: self.transform.y = self.transform.y + self.vars.vy * event.payload
+
+  - object: Coin_1
+    id: rule_coin_1
+    on: collider2d.onEnter
+    set: self.sprite.visible = false
+    set: self.collider2d.enabled = false
+    set: self.light2d.enabled = false
+    add: Player.vars.coins += 1
+    add: global.score += 100
+
+  - object: Coin_2
+    id: rule_coin_2
+    on: collider2d.onEnter
+    set: self.sprite.visible = false
+    set: self.collider2d.enabled = false
+    set: self.light2d.enabled = false
+    add: Player.vars.coins += 1
+    add: global.score += 100
+
+  - object: Coin_3
+    id: rule_coin_3
+    on: collider2d.onEnter
+    set: self.sprite.visible = false
+    set: self.collider2d.enabled = false
+    set: self.light2d.enabled = false
+    add: Player.vars.coins += 1
+    add: global.score += 100
+
+  - object: SpikesHazard
+    id: rule_spikes_respawn
+    on: collider2d.onEnter
+    sub: Player.vars.hp -= 1
+    set: Player.transform.x = 160
+    set: Player.transform.y = 460
+    set: Player.vars.vy = 0
+    set: Player.vars.prevY = 460
+
+  - object: DeathPit
+    id: rule_pit_respawn
+    on: collider2d.onEnter
+    sub: Player.vars.hp -= 1
+    set: Player.transform.x = 160
+    set: Player.transform.y = 460
+    set: Player.vars.vy = 0
+    set: Player.vars.prevY = 460
+
+  - object: FinishPortal
+    id: rule_goal_win
+    on: collider2d.onEnter
+    set: global.status = "УРОВЕНЬ ПРОЙДЕН!"
+    set: self.sprite.color = "#facc15"
+    set: self.light2d.color = "#facc15"

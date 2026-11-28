@@ -1,0 +1,51 @@
+object: "GroundSecond"
+id: "obj_ground_2"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 1
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 1380
+      y: 560
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 760
+      height: 48
+      color: "#334155"
+      visible: true
+    collider2d:
+      shape: "box"
+      width: 760
+      height: 48
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "ground"
+      filterTag: ""
+      isTrigger: false
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+  wires: []
+
+custom: []

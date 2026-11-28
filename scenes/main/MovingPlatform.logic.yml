@@ -1,0 +1,62 @@
+object: "MovingPlatform"
+id: "obj_plat_moving"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 2
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 1180
+      y: 380
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 140
+      height: 20
+      color: "#0ea5e9"
+      visible: true
+    collider2d:
+      shape: "box"
+      width: 140
+      height: 20
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "platform"
+      filterTag: ""
+      isTrigger: false
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+    tween:
+      enabled: true
+      targetPath: "self.transform.y"
+      useCurrentAsFrom: true
+      fromValue: 380
+      toValue: 240
+      durationSec: 2.2
+      ease: "easeInOut"
+      autoPlay: true
+      loop: true
+      pingPong: true
+  wires: []
+
+custom: []

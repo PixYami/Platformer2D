@@ -1,0 +1,37 @@
+{
+  "id": "platform2d",
+  "title": "Platform2D",
+  "version": "0.1.0",
+  "mainScene": "scenes/main.scene.json",
+  "author": "",
+  "description": "",
+  "display": {
+    "width": 1280,
+    "height": 720,
+    "zoom": 1,
+    "targetFps": 60,
+    "pixelArt": true,
+    "backgroundColor": "#09090b"
+  },
+  "build": {
+    "target": "web",
+    "appIdentifier": "com.pixyaml.platform2d",
+    "windowTitle": "Platform2D",
+    "fullscreen": false,
+    "resizable": true,
+    "pwa": {
+      "shortName": "Platform2D",
+      "display": "fullscreen",
+      "orientation": "landscape",
+      "themeColor": "#09090b",
+      "backgroundColor": "#09090b",
+      "startUrl": "./index.html",
+      "scope": "./",
+      "lang": "ru",
+      "icon192": "",
+      "icon512": "",
+      "offlineCache": true
+    }
+  },
+  "variables": {}
+}

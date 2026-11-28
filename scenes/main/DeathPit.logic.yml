@@ -1,0 +1,45 @@
+object: "DeathPit"
+id: "obj_pit"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 0
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 900
+      y: 820
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    collider2d:
+      shape: "box"
+      width: 3200
+      height: 60
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "pit"
+      filterTag: "player"
+      isTrigger: true
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+  wires: []
+
+custom: []

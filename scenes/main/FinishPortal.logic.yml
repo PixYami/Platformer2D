@@ -1,0 +1,61 @@
+object: "FinishPortal"
+id: "obj_goal"
+
+init:
+  vars: {}
+  call: []
+
+generated:
+  layer: "default"
+  z: 4
+  anchor: "top-left"
+  modules:
+    transform:
+      x: 1660
+      y: 496
+      rotation: 0
+      scaleX: 1
+      scaleY: 1
+    sprite:
+      image: ""
+      width: 44
+      height: 80
+      color: "#10b981"
+      visible: true
+    collider2d:
+      shape: "box"
+      width: 40
+      height: 76
+      radius: 24
+      offsetX: 0
+      offsetY: 0
+      tag: "goal"
+      filterTag: "player"
+      isTrigger: true
+      enabled: true
+      points:
+        -
+          x: -24
+          y: -24
+        -
+          x: 24
+          y: -24
+        -
+          x: 24
+          y: 24
+        -
+          x: -24
+          y: 24
+    light2d:
+      enabled: true
+      kind: "point"
+      color: "#10b981"
+      intensity: 1.1
+      radius: 220
+      height: 45
+      direction: 90
+      coneAngle: 65
+      castShadows: false
+  wires: []
+
+custom: []
